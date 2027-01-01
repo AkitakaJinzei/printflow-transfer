@@ -1,0 +1,33 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> printflow-transfer@1.0.0 test
+> vitest run --coverage
+
+
+ RUN  v5.1.2 .
+      Coverage enabled with v8
+
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  16:42:23
+   Duration  4.25s (environment 39%, import 37%, tests 11%, transform 10%, worker 3%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   87.07 |    82.37 |   95.91 |   92.37 |
+ ...ing-server/src |    83.9 |    79.76 |   93.54 |   90.58 |
+  server.ts        |    83.9 |    79.76 |   93.54 |   90.58 | ...97-198,211,271
+ ...ges/shared/src |   98.27 |    90.74 |     100 |   98.11 |
+  model.ts         |     100 |     92.1 |     100 |     100 | 41,107-118
+  transfer.ts      |      95 |     87.5 |     100 |   94.73 | 33
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 87.07% ( 229/263 )
+Branches     : 82.37% ( 187/227 )
+Functions    : 95.91% ( 47/49 )
+Lines        : 92.37% ( 206/223 )
+================================================================================

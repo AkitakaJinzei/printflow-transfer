@@ -1,0 +1,20 @@
+# Security review and release gates
+
+## Boundaries
+
+WebRTC data channels use DTLS. The application sends binary document data and digests only over that channel. TURN can observe timing, IPs and volume. A direct peer may learn network addresses. Signaling sees addresses, room details, offer/answer, ICE, customer name, filenames, sizes and print instructions in transit. Do not put document text in notes. No application endpoint accepts file uploads. No database or object storage is provisioned. An untrusted client could still encode arbitrary text in allowed fields. Do not treat signaling as a zero-knowledge service.
+
+The signaling host and delivered JavaScript are trusted. A compromised operator could change the peer mapping or app. Names are self-asserted. Verify the display name and code independently and confirm the customer's file list in person. Anyone with a valid manual code can see the display name and submit requests. QR tokens are additional invitation credentials. Manual codes intentionally work separately. Rotate leaked codes. A participant can lie about receiving data. Hashes detect mismatches between the transferred bytes and the peer-supplied digest, not authenticity or safety.
+
+## Implemented controls
+
+- Node crypto UUIDs, random eight-digit codes, 32 random token bytes, exact origin admission, WebSocket-only transport and TLS proxy check in production. Helmet on Express. Vercel CSP, framing restrictions and no-referrer policy.
+- Per-IP fixed windows, per-socket message cap, max rooms, senders and connections, bounded rate map, two-minute unjoined idle cutoff, expiry sweep and one live job per customer. Unknown room, offline owner, full room and invalid token return the same unavailable response. Distributed guessing and denial of service remain possible. Apply edge limits, including upgrades, before launch.
+- Explicit owner approval and socket-bound signaling. Job states restrict offers, answers, candidates and completion. The application rejects binary signaling and caps message and metadata sizes. Temporary TURN REST usernames last an hour. Keep the shared secret server-side. Anyone can create two roles, so require relay quotas and cost alerts.
+- Render text as React text nodes. Strict schemas, filename allowlist, control and path character rejection, reserved device name and duplicate checks, signatures on both ends. Legacy Office checks recognize OLE and modern Office checks recognize ZIP headers only. TXT uses a first-chunk heuristic. Renaming a file can fool a signature check. Macro-enabled extensions are excluded. Even allowed documents can contain active content. Scan locally, disable macros, use protected viewers and a restricted Windows account. No automatic opening or printing.
+- Streaming writes use unique job prefixes and commit per verified file. Authorization to a directory persists in tab memory until changed or released. A cancelled batch can leave previous files or empty entries. Download fallback holds bytes in memory, with a 200 MB budget and 100 receiver history entries. ZIP uses stored entries for multi-file batches through 25 MB. Browsers can use internal disk backing or swap. Do not assume guaranteed memory erasure.
+- Theme and local rates are the only localStorage preferences. No document caching APIs, IndexedDB, analytics or document logs. Review host, proxy and TURN logs independently. Clear session history after handoff. Delete saved files, print spool artifacts, backups and recycle-bin copies according to shop policy.
+
+## Release gates
+
+Review deployment secrets and forwarded headers, tighten CSP to the real signal host, verify origin rejection, enforce relay destination ACLs, use a dedicated receiving folder outside sync software, test storage exhaustion, perform independent abuse and load testing, and validate production browsers and networks. Dependency audit is a snapshot. See [WebRTC data channels](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Using_data_channels).

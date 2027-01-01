@@ -1,0 +1,71 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> printflow-transfer@1.0.0 e2e
+> playwright test -g E1|E5 --timeout=45000 --output=/tmp/ffturn
+
+[WebServer] (node:41) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:54) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:158) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/flow.spec.ts:23:1 › E1 manual join, mobile, multiple files, instructions, ZIP, verified downloads (45.0s)
+(node:434) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 tests/e2e/flow.spec.ts:73:1 › E5 invalid, duplicate, oversized (19.6s)
+
+
+  1) tests/e2e/flow.spec.ts:23:1 › E1 manual join, mobile, multiple files, instructions, ZIP, verified downloads
+
+    Test timeout of 45000ms exceeded.
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Received', { exact: true }).first()
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Received', { exact: true }).first() with timeout 120000ms
+      - waiting for getByText('Received', { exact: true }).first()
+      - Test ended.
+
+
+      19 | const d=p.waitForEvent('download');await click(p,label);return readFile(await (await d).path())}
+      20 | async function receipt(s:Page,r:Page){
+    > 21 | await click(r,"Accept");await expect(s.getByText('Received',{exact:true}).first()).toBeVisible({timeout:120000});await expect(r.getByText('Received',{exact:true}).first()).toBeVisible()}
+         |                                                                                    ^
+      22 | const hash=(b:Buffer)=>createHash('sha256').update(b).digest('hex')
+      23 | test('E1 manual join, mobile, multiple files, instructions, ZIP, verified downloads',async({browser:b})=>{
+      24 | const r=await shop(b),s=await join(b,r)
+        at receipt (./tests/e2e/flow.spec.ts:21:84)
+        at ./tests/e2e/flow.spec.ts:29:1
+
+    Error Context: ../../../tmp/ffturn/flow-E1-manual-join-mobile-ac07f-ions-ZIP-verified-downloads/error-context.md
+
+  2) tests/e2e/flow.spec.ts:73:1 › E5 invalid, duplicate, oversized ────────────────────────────────
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Shop display name')
+
+
+       5 |   p.getByRole("button", { name: text }).first().click();
+       6 | async function shop(b: Browser, name = "Print One") {
+    >  7 |   const r = await b.newPage();
+         |                               ^
+       8 |   await r.goto("/");
+       9 |   await click(r, "Receive Files");
+      10 |   await r.getByLabel("Shop display name").fill(name);
+        at shop (./tests/e2e/flow.spec.ts:7:90)
+        at ./tests/e2e/flow.spec.ts:74:9
+
+    Error Context: ../../../tmp/ffturn/flow-E5-invalid-duplicate-oversized/error-context.md
+
+  2 failed
+    tests/e2e/flow.spec.ts:23:1 › E1 manual join, mobile, multiple files, instructions, ZIP, verified downloads
+    tests/e2e/flow.spec.ts:73:1 › E5 invalid, duplicate, oversized ─────────────────────────────────

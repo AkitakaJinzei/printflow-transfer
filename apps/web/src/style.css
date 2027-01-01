@@ -1,0 +1,288 @@
+@import "tailwindcss";
+:root {
+  --bg: #f5f8f5;
+  --panel: white;
+  --fg: #132e27;
+  --sub: #516661;
+  --line: #d6e2dc;
+  --accent: #087251;
+  --mint: #ddf7e9;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1916;
+  --panel: #142722;
+  --fg: #eef9f5;
+  --sub: #b1c9c0;
+  --line: #345147;
+  --accent: #74edb7;
+  --mint: #213d32;
+}
+#root {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+header,
+footer {
+  padding: 18px 5%;
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+}
+.row,
+button,
+.badge,
+.symbol,
+.brand span,
+.drop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  justify-content: center;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  background: var(--panel);
+  transition:
+    transform 0.18s,
+    border-color 0.18s;
+}
+button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+nav button,
+.brand,
+footer button {
+  background: transparent;
+  border: 0;
+  padding: 8px;
+  color: var(--sub);
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -0.8px;
+  font-weight: 800;
+  color: var(--fg);
+  padding: 0;
+  gap: 5px;
+}
+.brand span,
+.primary,
+.green {
+  background: #067553;
+  color: white;
+}
+.brand span {
+  padding: 8px;
+  border-radius: 11px;
+  margin-right: 5px;
+}
+svg.lucide {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+em,
+b {
+  font-style: normal;
+  color: var(--accent);
+}
+main {
+  width: min(880px, 92%);
+  margin: auto;
+  padding: 48px 0;
+}
+.workspace {
+  max-width: 720px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.home {
+  text-align: center;
+}
+.badge {
+  display: inline-flex;
+  background: var(--mint);
+  border-radius: 50px;
+  color: var(--accent);
+  padding: 7px 15px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.badge span {
+  height: 7px;
+  width: 7px;
+  border-radius: 100%;
+  background: currentColor;
+}
+h1,
+h2,
+.tile strong {
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+h1 {
+  font-size: clamp(40px, 7vw, 76px);
+  margin: 22px auto 16px;
+}
+p {
+  color: var(--sub);
+  font-size: 14px;
+}
+.intro {
+  font-size: clamp(16px, 2vw, 19px);
+}
+.card,
+.tile,
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 32px);
+  box-shadow: 0 10px 30px #123f2707;
+  background: var(--panel);
+  color: var(--fg);
+}
+.tile {
+  position: relative;
+  align-items: start;
+  flex-direction: column;
+  font-weight: 450;
+  gap: 5px;
+  text-align: left;
+}
+.tile.green {
+  background: linear-gradient(125deg, #046346, #07825c);
+  color: white;
+  border: 0;
+}
+.symbol {
+  background: var(--mint);
+  border-radius: 16px;
+  padding: 14px;
+  color: var(--accent);
+  margin-bottom: 25px;
+}
+.green .symbol {
+  background: #ffffff26;
+  color: white;
+}
+.symbol svg.lucide,
+.corner.lucide {
+  width: 28px;
+  height: 28px;
+}
+.corner {
+  position: absolute;
+  right: 30px;
+  top: 36px;
+}
+small {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.8px;
+}
+.tile strong,
+h2 {
+  font-size: 30px;
+}
+label,
+summary {
+  font-weight: 600;
+  font-size: 14px;
+}
+input:not(.sr-only),
+select {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--bg);
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: 400;
+  min-width: 0;
+}
+.drop,
+.banner {
+  padding: 20px;
+  background: var(--mint);
+  border-radius: 14px;
+  color: var(--accent);
+}
+.drop {
+  border: 1px dashed;
+  justify-content: center;
+  cursor: pointer;
+}
+.drop:focus-within {
+  outline: 3px solid;
+}
+summary {
+  cursor: pointer;
+  padding-block: 10px;
+}
+progress {
+  width: 100%;
+  accent-color: #079165;
+}
+dialog {
+  margin: auto;
+  width: min(92%, 500px);
+}
+dialog::backdrop {
+  background: #001e1cb0;
+}
+@media (max-width: 600px) {
+  main {
+    padding: 30px 0;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  nav.row {
+    gap: 0;
+  }
+  header {
+    padding: 12px 3%;
+  }
+  .symbol {
+    margin-bottom: 8px;
+  }
+  .corner {
+    top: 25px;
+  }
+  .home .grid {
+    margin-block: 22px;
+  }
+  footer {
+    padding: 10px;
+  }
+  footer button {
+    font-size: 12px;
+  }
+}

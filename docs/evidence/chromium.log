@@ -1,0 +1,44 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> printflow-transfer@1.0.0 e2e
+> playwright test
+
+[WebServer] (node:31) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:44) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:174) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/flow.spec.ts:52:1 › E1 manual join, mobile, multiple files, instructions, ZIP, verified downloads (6.5s)
+{
+  mb: 10,
+  actual: 'd0249b0ab87d1bc93cc514c61b02b77818d03650d97aa08e037388d225d434cf',
+  ms: 2023,
+  heap: 35100000
+}
+  ✓  2 tests/e2e/flow.spec.ts:84:3 › E2 verified 10 MB (6.1s)
+{
+  mb: 50,
+  actual: 'eea2ce6bd9cf0e4787e4f07abc9105e8f32b041efad5523d378e24963f7027e5',
+  ms: 7404,
+  heap: 76600000
+}
+  ✓  3 tests/e2e/flow.spec.ts:84:3 › E2 verified 50 MB (10.7s)
+{
+  mb: 100,
+  actual: 'd9cd34301f19d0e250db7320a32ef949ae6f3906f51b16f5961939a1bacdab93',
+  ms: 9405,
+  heap: 123000000
+}
+  ✓  4 tests/e2e/flow.spec.ts:84:3 › E2 verified 100 MB (12.3s)
+  ✓  5 tests/e2e/flow.spec.ts:105:1 › E3 simultaneous independent shops and private downloads (4.3s)
+  ✓  6 tests/e2e/flow.spec.ts:124:1 › E4 rejection, active cancellation, retry, closed room recovery (4.1s)
+  ✓  7 tests/e2e/flow.spec.ts:156:1 › E5 invalid, duplicate, oversized (1.6s)
+  ✓  8 tests/e2e/flow.spec.ts:168:1 › E6 two senders share one shop, both downloads verified (3.5s)
+  ✓  9 tests/e2e/flow.spec.ts:191:1 › E7 offline shop returns recovery message without approval (2.6s)
+
+  9 passed (58.4s)

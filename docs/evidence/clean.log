@@ -1,0 +1,66 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 356 packages in 12s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> printflow-transfer@1.0.0 lint
+> eslint apps packages tests
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> printflow-transfer@1.0.0 typecheck
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> printflow-transfer@1.0.0 test
+> vitest run --coverage
+
+
+ RUN  v5.1.2 /tmp/cleanflow
+      Coverage enabled with v8
+
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  16:44:26
+   Duration  3.10s (import 38%, environment 31%, transform 14%, tests 12%, worker 5%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   87.07 |    82.37 |   95.91 |   92.37 |
+ ...ing-server/src |    83.9 |    79.76 |   93.54 |   90.58 |
+  server.ts        |    83.9 |    79.76 |   93.54 |   90.58 | ...97-198,211,271
+ ...ges/shared/src |   98.27 |    90.74 |     100 |   98.11 |
+  model.ts         |     100 |     92.1 |     100 |     100 | 41,107-118
+  transfer.ts      |      95 |     87.5 |     100 |   94.73 | 33
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 87.07% ( 229/263 )
+Branches     : 82.37% ( 187/227 )
+Functions    : 95.91% ( 47/49 )
+Lines        : 92.37% ( 206/223 )
+================================================================================
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> printflow-transfer@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2395 modules transformed.
+rendering chunks...
+computing gzip size...
+apps/web/dist/index.html                    0.42 kB │ gzip:   0.29 kB
+apps/web/dist/assets/index--GSqv7xX.css     9.41 kB │ gzip:   3.26 kB
+apps/web/dist/assets/browser--qc8983P.js    9.23 kB │ gzip:   4.64 kB
+apps/web/dist/assets/index-CO0g7vCm.js    399.74 kB │ gzip: 124.97 kB
+
+✓ built in 1.24s
